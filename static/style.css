@@ -1,0 +1,168 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #0b0f0c;
+  color: #e0f2e9;
+  margin: 0;
+  padding: 0;
+}
+
+nav {
+  background-color: #0f2d1e;
+  padding: 15px;
+  text-align: center;
+}
+
+nav a {
+  color: #4ef037;
+  text-decoration: none;
+  margin: 0 20px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+h1, h2 {
+  text-align: center;
+  color: #4ef037;
+}
+
+/* === Tables (Dashboard / Index Page) === */
+table {
+  width: 80%;
+  margin: 30px auto;
+  border-collapse: collapse;
+  background-color: #162616;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #335533;
+  text-align: left;
+}
+
+th {
+  background-color: #2f5f2f;
+  color: #bfffbf;
+}
+
+tr:hover {
+  background-color: #1b3b1b;
+}
+
+/* === Buttons === */
+.btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-right: 6px;
+}
+
+.btn.edit {
+  background-color: #4ef037;
+  color: #000;
+}
+
+.btn.delete {
+  background-color: #f44;
+  color: #fff;
+  border: none;
+}
+
+/* === Forms (Used for Add/Edit/Login/Register) === */
+form {
+  width: 400px;
+  background: #162616;
+  padding: 25px;
+  margin: 40px auto;
+  border-radius: 8px;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  color: #4ef037;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  background: #0e1e0e;
+  border: 1px solid #335533;
+  border-radius: 5px;
+  color: #fff;
+}
+
+input[type="submit"] {
+  width: 100%;
+  margin-top: 15px;
+  background-color: #4ef037;
+  border: none;
+  color: #000;
+  padding: 12px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input[type="submit"]:hover {
+  background-color: #76ff60;
+}
+
+/* === Flash Messages === */
+.flashes {
+  list-style: none;
+  padding: 0;
+  margin: 15px auto;
+  width: 400px;
+}
+
+.flashes li {
+  background: #1b3b1b;
+  border-left: 5px solid #4ef037;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 4px;
+  color: #e0f2e9;
+  font-size: 0.95em;
+}
+
+/* === Auth Links (Login/Register pages) === */
+.link {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.link a {
+  color: #4ef037;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.link a:hover {
+  color: #9aff8b;
+}
+
+/* === Responsive Design === */
+@media (max-width: 600px) {
+  form {
+    width: 90%;
+  }
+
+  table {
+    width: 95%;
+  }
+
+  nav a {
+    margin: 0 10px;
+  }
+}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Edit Talent{% endblock %}
+
+{% block body %}
+<h2>Edit Talent #{{ talent['id'] }}</h2>
+
+<form method="POST" action="{{ url_for('edit', id=talent['id']) }}">
+  <label>Name</label>
+  <input type="text" name="name" value="{{ talent['name'] }}" required>
+
+  <label>Skill</label>
+  <input type="text" name="skill" value="{{ talent['skill'] }}" required>
+
+  <label>Email</label>
+  <input type="email" name="email" value="{{ talent['email'] }}" required>
+
+  <label>Rating</label>
+  <input type="text" name="rating" value="{{ talent['rating'] }}" required>
+
+  <input type="submit" value="Update Talent">
+</form>
+{% endblock %}

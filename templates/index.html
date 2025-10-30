@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waste Collection & Recycling Management</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav>
+    <a href="{{ url_for('index') }}">🏠 Home</a>
+    <a href="{{ url_for('add') }}">➕ Add Record</a>
+    {% if g.user %}
+      <a href="{{ url_for('logout') }}">🚪 Logout ({{ g.user['username'] }})</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">🔐 Login</a>
+      <a href="{{ url_for('register') }}">🧾 Register</a>
+    {% endif %}
+  </nav>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flashes">
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <h1>♻️ Waste Collection & Recycling Management System</h1>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Location</th>
+      <th>Waste Type</th>
+      <th>Collector</th>
+      <th>Date</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+
+    {% for c in collections %}
+    <tr>
+      <td>{{ c['id'] }}</td>
+      <td>{{ c['location'] }}</td>
+      <td>{{ c['waste_type'] }}</td>
+      <td>{{ c['collector_name'] }}</td>
+      <td>{{ c['collection_date'] }}</td>
+      <td>{{ c['status'] }}</td>
+      <td>
+        <a class="btn edit" href="{{ url_for('edit', id=c['id']) }}">Edit</a>
+        <form method="POST" action="{{ url_for('delete', id=c['id']) }}" style="display:inline;" onsubmit="return confirm('Delete this record?');">
+          <button class="btn delete" type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr>
+      <td colspan="7" style="text-align:center;">No waste collection records yet — add one!</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</body>
+</html>

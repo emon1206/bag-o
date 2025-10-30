@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Add Talent{% endblock %}
+
+{% block body %}
+<h2>Add New Talent</h2>
+
+<form method="POST" action="{{ url_for('add') }}">
+  <label>Name</label>
+  <input type="text" name="name" placeholder="Enter full name" required>
+
+  <label>Skill</label>
+  <input type="text" name="skill" placeholder="e.g. Singer, Dancer, Designer" required>
+
+  <label>Email</label>
+  <input type="email" name="email" placeholder="Enter email address" required>
+
+  <label>Rating</label>
+  <input type="text" name="rating" placeholder="e.g. 5 stars" required>
+
+  <input type="submit" value="Add Talent">
+</form>
+{% endblock %}
